@@ -1,0 +1,38 @@
+{
+  "eos_id": "eos4u6p",
+  "slug": "cc-signaturizer",
+  "task": "Representation",
+  "subtask": "Featurization",
+  "status": "pointers_only",
+  "caveat": "The networks learned signatures inferred by other neural networks, not measured bioactivities. They come from Chemical Checker release 2020_02, but the download page now serves release 2026_04, which has different data.",
+  "licence_note": "No licence for the Chemical Checker data was found on chemicalchecker.com, in the papers or in the authors' code repositories (the MIT licence there covers the code). The signatures derive from many databases with their own terms, among them ChEMBL (CC-BY-SA-3.0), DrugBank (CC-BY-NC-4.0) and KEGG (academic use only). The strictest of these terms may apply.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "chemical-checker-signatures",
+      "status": "pointer",
+      "dataset_role": "supervised-pretraining",
+      "dataset": "Chemical Checker release 2020_02 (November 2020), type III signatures of the 25 spaces A1 to E5",
+      "n_compounds": 1000000,
+      "label_type": "continuous",
+      "label_rule": "type III signature: 128 values between -1 and 1 per molecule and space, no unit",
+      "label_origin": "predicted",
+      "reason_code": "public_dataset",
+      "reason": "Public resource, linked instead of stored. The type III signatures of the current release (2026_04) take 23 GB in 25 files (folder signature3). Release 2020_02 is no longer listed on the download page.",
+      "dataset_url": "https://chemicalchecker.com/downloads/root",
+      "data_license": "NOASSERTION",
+      "data_license_basis": "unrecorded",
+      "evidence": "Release: the checkpoints of A1, B4, C5 and E5 are identical, file by file, to the 2020_02 signaturizers on the authors' server (https://chemicalchecker.com/api/db/getSignaturizer/2020_02/A1). Training: Bertoni et al. 2021 (https://doi.org/10.1038/s41467-021-24150-4), Methods, 'Light-weight signaturizers', and the authors' code of January 2021 (sign3.py, smilespred.py in github.com/sbnb-irb/chemical_checker). Size of the release: same paper, time-series validation. Download page and file sizes read on 2026-12-24.",
+      "confidence": "medium",
+      "note": "One network per space learns to predict the type III signature from a 2048-bit Morgan fingerprint (radius 2). Type III signatures are the output of earlier Siamese networks, trained on the experimental signatures of all spaces. The paper describes the method on an earlier release (778,531 molecules, 80:20 split for validation). For 2020_02 it only says roughly 1 million molecules, so the count here is rounded. In the authors' code the final networks are fitted again on all molecules, so most likely no molecules were held out from the shipped weights."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README and provenance.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-24"
+  }
+}
